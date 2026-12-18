@@ -1,0 +1,17 @@
+---
+layout: layouts/base.njk
+title: Releases
+---
+<section class="page shell">
+  <p class="kicker">Catalog</p><h1>Releases</h1>
+  <div class="release-grid">
+  {% for release in releases %}
+    <article class="release">
+      <div class="cover"><span>0{{ loop.index }}</span></div>
+      <p class="kicker">{{ release.type }} · {{ release.date }}</p>
+      <h2>{{ release.title }}</h2><p>{{ release.status }}</p>
+    </article>
+  {% endfor %}
+  </div>
+  <p class="note">Streaming links remain disabled until each destination is verified in the new repository.</p>
+</section>

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="{{ description or site.description }}">
+  <meta name="theme-color" content="#070711">
+  <title>{{ title }}{% if title %} · {% endif %}{{ site.name }}</title>
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header>
+    <div class="shell nav">
+      <a class="wordmark" href="/">{{ site.name }}</a>
+      <nav aria-label="Primary"><a href="/releases/">Releases</a><a href="/signal/">Signal</a><a href="/contact/">Contact</a></nav>
+    </div>
+  </header>
+  <main id="main">{{ content | safe }}</main>
+  <footer><div class="shell"><strong>{{ site.name }}</strong><span>{{ site.catalog }}</span></div></footer>
+</body>
+</html>
