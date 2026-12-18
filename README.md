@@ -1,38 +1,56 @@
-<!-- README-STUDIO:BEGIN -->
+# Evident Signal
 
-<p align="center"><a href="#identity-boundary">Artist identity boundary</a> &nbsp;·&nbsp; <a href="#current-release-baseline">Release baseline</a> &nbsp;·&nbsp; <a href="src/_data/releases.json">Catalog metadata</a></p>
+Independent music by VIGIL LANDRY PRICE. Evident Signal is the release home for music shaped by memory, land, faith, survival, and signal.
 
-<!-- README-STUDIO:END -->
+## Releases
 
-# VIGIL LANDRY PRICE
+### Evident — EP
+Released June 29, 2026.
 
-Standalone artist-first public site.
+- [LANDR](https://artists.landr.com/991048161504)
+- [Apple Music](https://geo.music.apple.com/album/evident/6785647333)
+- [Spotify](https://open.spotify.com/album/4v2D3vwuWBP8yflKvGpzlf)
+- [YouTube Music](https://music.youtube.com/playlist?list=OLAK5uy_mDO9GtTLH7OPrbwkLWTj8d8liHwpcarkI)
+- [Amazon Music](https://music.amazon.com/albums/B0H6YJGD2F)
+- [TIDAL](https://www.tidal.com/album/538359835)
 
-## Identity boundary
+### Sovereign Soil — Album
+Released June 27, 2026.
 
-The public site uses only the artist identity **VIGIL LANDRY PRICE**. It does not
-publish a founder biography, personal legal history, residential address, personal
-telephone number, private email address, docket information, medical information,
-benefits information, or private social profiles.
+- [LANDR](https://artists.landr.com/991048166592)
+- [Apple Music](https://geo.music.apple.com/album/sovereign-soil/6785094590)
+- [Spotify](https://open.spotify.com/album/5VJJFGat9LXIPjIjQSL6a1)
+- [YouTube Music](https://music.youtube.com/playlist?list=OLAK5uy_lnGaVZeK2pssB2DcY1xnLhjKJTV71N9SI)
+- [Amazon Music](https://music.amazon.com/albums/B0H6TD1CRF)
+- [TIDAL](https://www.tidal.com/album/537759795)
 
-Evident Signal is the catalog lane. Evident Technologies LLC may appear only as
-label, publisher, catalog, or rights-administration infrastructure where accurate.
-The public website does not identify the person behind the artist identity.
+### Truth Can't Be Drowned — EP
+Released June 3, 2026.
 
-## Existing migration candidates
+- [LANDR](https://artists.landr.com/991043962564)
+- [Apple Music](https://geo.music.apple.com/album/truth-cant-be-drowned-ep/6776390711)
+- [Spotify](https://open.spotify.com/album/2r8E2IlDmbNfQ2E5tTvgVB)
+- [YouTube Music](https://music.youtube.com/playlist?list=OLAK5uy_lQMx6jti6uUVMTcIXFpNetLTeWDaBtz6Y)
+- [Amazon Music](https://music.amazon.com/albums/B0H3XTW9Q2)
+- [TIDAL](https://www.tidal.com/album/530475898)
 
-Copy only after an exact-path audit from the private platform worktree:
+## Artist
 
-- `products/founder-hub/public/assets/media/vigil-landry-price/`
-- `products/founder-hub/public/music.html`
-- `products/founder-hub/public/music/index.html`
+[VIGIL LANDRY PRICE on Apple Music](https://music.apple.com/us/artist/vigil-landry-price/6776390288)
 
-Do not delete or alter the source until the new site is built, compared, and approved.
-Do not carry over founder biography, personal contact details, legal materials, or
-page metadata that identifies the private person.
+## Contact
 
-## Current release baseline
+Music and release inquiries: [music@evidentsignal.us](mailto:music@evidentsignal.us)
 
-- Truth Can’t Be Drowned — EP — 2026-06-03
-- Sovereign Soil — Album — 2026-06-27
-- Evident — EP — 2026-06-29
+## Site development
+
+The website is built from the `apps/site` npm workspace. The catalog and its validation tools are maintained in this repository.
+
+```sh
+npm install
+npm run validate
+npm run build
+npm run dev
+```
+
+Releases and destinations are maintained in `catalog/vigil`. Confirm metadata and platform links with the current public distributor and artist profiles before publishing catalog changes.

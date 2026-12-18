@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-06-01T02:18:31Z",
+  "manifest_count": 1,
+  "corridor_distribution": {
+    "ATL-1": 1
+  },
+  "entries": [
+    {
+      "manifest_path": "/home/devon/Projects/evident-signal-site/catalog/vigil/manifest.truth-cant-be-drowned.json",
+      "release_id": "release.vigil.truth-cant-be-drowned.2026",
+      "transmission_id": "tx.vigil.truth-cant-be-drowned.2026",
+      "transmission_state": "TRANSMISSION_PENDING",
+      "platform_count": 10,
+      "live_platform_count": 1,
+      "degraded_platform_count": 0,
+      "runtime_bundle": "/home/devon/Projects/evident-signal-site/catalog/build/release_ops/vigil-truth-cant-be-drowned-2026/runtime-bundle.json",
+      "signal_integrity": 97.3,
+      "corridor_assignment": "ATL-1",
+      "sequence_boost": 1
+    }
+  ]
+}

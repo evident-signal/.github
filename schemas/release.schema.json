@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://evident-signal/schemas/release.schema.json",
+  "title": "Release Metadata",
+  "type": "object",
+  "required": [
+    "release_id",
+    "title",
+    "artist",
+    "label",
+    "catalog_number",
+    "upc",
+    "genre",
+    "language",
+    "release_status",
+    "copyright",
+    "tracks"
+  ],
+  "properties": {
+    "release_id": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "artist": { "type": "string", "minLength": 1 },
+    "label": { "type": "string", "minLength": 1 },
+    "catalog_number": { "type": "string", "minLength": 1 },
+    "upc": { "type": "string", "pattern": "^[0-9]{12}$" },
+    "genre": { "type": "string", "minLength": 1 },
+    "subgenre": { "type": "string" },
+    "language": { "type": "string", "minLength": 2 },
+    "release_status": { "type": "string", "minLength": 1 },
+    "copyright": {
+      "type": "object",
+      "required": [
+        "composition_owner",
+        "composition_year",
+        "master_owner",
+        "master_year"
+      ],
+      "properties": {
+        "composition_owner": { "type": "string", "minLength": 1 },
+        "composition_year": { "type": "integer", "minimum": 1900 },
+        "master_owner": { "type": "string", "minLength": 1 },
+        "master_year": { "type": "integer", "minimum": 1900 }
+      },
+      "additionalProperties": false
+    },
+    "tracks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "track_number",
+          "title",
+          "genre",
+          "primary_artist",
+          "composition_type",
+          "original_composers",
+          "producer",
+          "explicit_content",
+          "preview_start",
+          "language_of_lyrics",
+          "lyricists"
+        ],
+        "properties": {
+          "track_number": { "type": "integer", "minimum": 1 },
+          "title": { "type": "string", "minLength": 1 },
+          "genre": { "type": "string", "minLength": 1 },
+          "subgenre": { "type": "string" },
+          "primary_artist": { "type": "string", "minLength": 1 },
+          "featured_artists": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "composition_type": { "type": "string", "minLength": 1 },
+          "original_composers": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "producer": { "type": "string", "minLength": 1 },
+          "stream_url": { "type": "string", "format": "uri" },
+          "isrc": { "type": "string" },
+          "explicit_content": { "type": "boolean" },
+          "preview_start": { "type": "string", "pattern": "^[0-9]+:[0-5][0-9]$" },
+          "language_of_lyrics": { "type": "string", "minLength": 2 },
+          "lyricists": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

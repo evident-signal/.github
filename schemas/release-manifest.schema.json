@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://evident-signal/schemas/release-manifest.schema.json",
+  "title": "Release Transmission Manifest",
+  "description": "Canonical manifest for institutional release ingestion. Each manifest defines the complete operational state of a release transmission, including platform endpoints, preview assets, telemetry defaults, and state lifecycle.",
+  "type": "object",
+  "required": [
+    "manifest_version",
+    "transmission_id",
+    "release_id",
+    "release_title",
+    "atmospheric_classification",
+    "release_chronology",
+    "signal_integrity_baseline",
+    "corridor_assignment",
+    "transmission_state",
+    "platform_endpoints",
+    "preview",
+    "telemetry_defaults",
+    "archive_metadata"
+  ],
+  "properties": {
+    "manifest_version": {
+      "type": "integer",
+      "const": 1,
+      "description": "Schema version. Must be 1."
+    },
+    "transmission_id": {
+      "type": "string",
+      "pattern": "^tx\\.[a-z0-9-]+\\.[a-z0-9-]+\\.\\d{4}$",
+      "description": "Canonical transmission identifier. Format: tx.{artist}.{release_slug}.{year}"
+    },
+    "release_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "References the release_id in the catalog release JSON."
+    },
+    "release_title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "atmospheric_classification": {
+      "type": "string",
+      "pattern": "^[A-Z]+/[A-Z]+/[A-Z]+$",
+      "description": "Institutional classification code. Format: TIER/TYPE/ROLE"
+    },
+    "release_chronology": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Chronology position string. e.g. 'Atlantic Corridor / Era-01 / Pending Release'"
+    },
+    "signal_integrity_baseline": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Baseline signal integrity percentage for this release."
+    },
+    "corridor_assignment": {
+      "type": "string",
+      "description": "Initial corridor assignment for this release transmission.",
+      "default": "ATL-1"
+    },
+    "transmission_state": {
+      "type": "string",
+      "enum": [
+        "TRANSMISSION_PENDING",
+        "SIGNAL_ROUTING",
+        "DISTRIBUTION_QUEUED",
+        "ARCHIVE_LOCKED",
+        "LIVE_DISTRIBUTION",
+        "LIMITED_AVAILABILITY",
+        "OFFLINE_ARCHIVE"
+      ]
+    },
+    "platform_endpoints": {
+      "type": "object",
+      "description": "Distribution platform routing configuration.",
+      "properties": {
+        "spotify": { "$ref": "#/$defs/platformEndpoint" },
+        "apple_music": { "$ref": "#/$defs/platformEndpoint" },
+        "youtube": { "$ref": "#/$defs/platformEndpoint" },
+        "soundcloud": { "$ref": "#/$defs/platformEndpoint" },
+        "bandcamp": { "$ref": "#/$defs/platformEndpoint" },
+        "landr": { "$ref": "#/$defs/platformEndpoint" },
+        "audiomack": { "$ref": "#/$defs/platformEndpoint" },
+        "instagram": { "$ref": "#/$defs/platformEndpoint" },
+        "tiktok": { "$ref": "#/$defs/platformEndpoint" },
+        "archive": { "$ref": "#/$defs/platformEndpoint" }
+      },
+      "additionalProperties": false
+    },
+    "preview": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["video", "image_sequence", "animated_terminal", "waveform_poster"],
+          "description": "Preview system type. Falls back to waveform_poster if assets unavailable."
+        },
+        "asset": {
+          "type": ["string", "null"],
+          "description": "URL to preview asset. null means use fallback."
+        },
+        "poster_url": {
+          "type": ["string", "null"],
+          "description": "Fallback poster image URL."
+        },
+        "waveform_config": {
+          "type": "object",
+          "description": "Waveform rendering configuration for waveform_poster type.",
+          "properties": {
+            "lines": { "type": "integer", "minimum": 1, "maximum": 6, "default": 3 },
+            "speed": { "type": "number", "minimum": 0.1, "maximum": 2.0, "default": 0.6 },
+            "color": { "type": "string", "default": "150, 184, 255" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "artwork": {
+      "type": "object",
+      "description": "Artwork asset references.",
+      "properties": {
+        "cover_url": { "type": ["string", "null"] },
+        "poster_url": { "type": ["string", "null"] },
+        "thumbnail_url": { "type": ["string", "null"] },
+        "original_dimensions": {
+          "type": "object",
+          "properties": {
+            "width": { "type": "integer" },
+            "height": { "type": "integer" }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "production_notes": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "description": "Atmospheric production notes displayed in expanded terminal."
+    },
+    "transmission_logs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["timestamp", "event", "source"],
+        "properties": {
+          "timestamp": { "type": "string", "pattern": "^\\d{4}\\.\\d{2}\\.\\d{2}/\\d{2}:\\d{2}:\\d{2}Z$" },
+          "event": { "type": "string", "minLength": 1 },
+          "source": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      },
+      "description": "Procedural transmission log entries."
+    },
+    "telemetry_defaults": {
+      "type": "object",
+      "description": "Default telemetry parameters for this release.",
+      "properties": {
+        "signal_strength": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.82 },
+        "interference_modifier": { "type": "integer", "minimum": -5, "maximum": 10, "default": 0 },
+        "pressure_modifier": { "type": "integer", "minimum": -5, "maximum": 10, "default": 0 }
+      },
+      "additionalProperties": false
+    },
+    "archive_metadata": {
+      "type": "object",
+      "required": ["created_at", "last_modified"],
+      "properties": {
+        "created_at": { "type": "string", "format": "date" },
+        "last_modified": { "type": "string", "format": "date" },
+        "ingestion_source": { "type": "string", "default": "manual" },
+        "provenance": { "type": "string", "default": "Evident Signal Archive" },
+        "notes": { "type": "string", "default": "" }
+      },
+      "additionalProperties": false
+    },
+    "state_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from_state", "to_state", "timestamp", "operator"],
+        "properties": {
+          "from_state": { "type": "string" },
+          "to_state": { "type": "string" },
+          "timestamp": { "type": "string", "pattern": "^\\d{4}\\.\\d{2}\\.\\d{2}/\\d{2}:\\d{2}:\\d{2}Z$" },
+          "operator": { "type": "string" },
+          "notes": { "type": "string", "default": "" }
+        },
+        "additionalProperties": false
+      },
+      "description": "Audit trail of state transitions."
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "platformEndpoint": {
+      "type": "object",
+      "required": ["state"],
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": ["live", "pending", "disabled", "degraded", "unavailable"],
+          "description": "Current platform node state."
+        },
+        "url": {
+          "type": "string",
+          "default": "",
+          "description": "Platform URL. Empty string if not yet available."
+        },
+        "activated_at": {
+          "type": ["string", "null"],
+          "description": "ISO timestamp when this platform was activated."
+        },
+        "notes": {
+          "type": "string",
+          "default": "",
+          "description": "Operational notes for this platform endpoint."
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

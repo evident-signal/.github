@@ -1,0 +1,131 @@
+{
+  "manifest_version": 1,
+  "transmission_id": "tx.vigil.truth-cant-be-drowned.2026",
+  "release_id": "release.vigil.truth-cant-be-drowned.2026",
+  "release_title": "TRUTH CAN'T BE DROWNED",
+  "atmospheric_classification": "ATMOSPHERIC/WITNESS/PRIMARY",
+  "release_chronology": "Atlantic Corridor / Era-01 / Pending Release",
+  "signal_integrity_baseline": 97.3,
+  "corridor_assignment": "ATL-1",
+  "transmission_state": "TRANSMISSION_PENDING",
+  "platform_endpoints": {
+    "spotify": {
+      "state": "pending",
+      "url": "",
+      "activated_at": null,
+      "notes": "Awaiting distributor propagation"
+    },
+    "apple_music": {
+      "state": "pending",
+      "url": "",
+      "activated_at": null,
+      "notes": "Awaiting distributor propagation"
+    },
+    "youtube": {
+      "state": "pending",
+      "url": "",
+      "activated_at": null,
+      "notes": "Awaiting upload window"
+    },
+    "soundcloud": {
+      "state": "pending",
+      "url": "",
+      "activated_at": null,
+      "notes": "Awaiting distribution confirmation"
+    },
+    "bandcamp": {
+      "state": "pending",
+      "url": "",
+      "activated_at": null,
+      "notes": "Awaiting archive synchronization"
+    },
+    "landr": {
+      "state": "live",
+      "url": "https://www.landr.com",
+      "activated_at": "2026-05-31T00:00:01Z",
+      "notes": "Master routing active"
+    },
+    "audiomack": {
+      "state": "pending",
+      "url": "",
+      "activated_at": null,
+      "notes": "Queued for corridor relay"
+    },
+    "instagram": {
+      "state": "disabled",
+      "url": "",
+      "activated_at": null,
+      "notes": "Not in this release routing plan"
+    },
+    "tiktok": {
+      "state": "disabled",
+      "url": "",
+      "activated_at": null,
+      "notes": "Not in this release routing plan"
+    },
+    "archive": {
+      "state": "pending",
+      "url": "",
+      "activated_at": null,
+      "notes": "Direct archive package pending generation"
+    }
+  },
+  "preview": {
+    "type": "waveform_poster",
+    "asset": null,
+    "poster_url": null,
+    "waveform_config": {
+      "lines": 3,
+      "speed": 0.6,
+      "color": "150, 184, 255"
+    }
+  },
+  "artwork": {
+    "cover_url": null,
+    "poster_url": null,
+    "thumbnail_url": null,
+    "original_dimensions": {
+      "width": 0,
+      "height": 0
+    }
+  },
+  "production_notes": [
+    "Documentary pacing over spectacle",
+    "78-96 BPM procedural pulse",
+    "Degraded broadcast memory",
+    "Quiet endurance under pressure"
+  ],
+  "transmission_logs": [
+    {
+      "timestamp": "2026.05.31/00:00:00Z",
+      "event": "Release catalog entry created",
+      "source": "Evident Signal Archive"
+    },
+    {
+      "timestamp": "2026.05.31/00:00:01Z",
+      "event": "Distribution routing initiated",
+      "source": "LANDR Master Routing"
+    }
+  ],
+  "telemetry_defaults": {
+    "signal_strength": 0.82,
+    "interference_modifier": 0,
+    "pressure_modifier": 0
+  },
+  "archive_metadata": {
+    "created_at": "2026-05-31",
+    "last_modified": "2026-05-31",
+    "ingestion_source": "manual",
+    "provenance": "Evident Signal Archive",
+    "notes": "Initial transmission manifest"
+  },
+  "state_history": [
+    {
+      "from_state": "TRANSMISSION_PENDING",
+      "to_state": "TRANSMISSION_PENDING",
+      "timestamp": "2026.05.31/00:00:00Z",
+      "operator": "system.bootstrap",
+      "notes": "Manifest initialized"
+    }
+  ]
+}

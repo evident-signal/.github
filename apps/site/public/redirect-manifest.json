@@ -1,0 +1,7 @@
+{
+  "createdUtc": "20260605T183429Z",
+  "domain": "evident-signal.us",
+  "redirectTo": "https://devon-tyler.com/",
+  "mode": "static-html-meta-refresh-js-fallback",
+  "note": "GitHub Pages does not provide native arbitrary 301 redirects from static content. Use Cloudflare edge redirect later for true HTTP 301."
+}

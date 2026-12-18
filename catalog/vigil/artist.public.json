@@ -1,0 +1,59 @@
+{
+  "id": "artist.vigil",
+  "primary_name": "VIGIL MERCER",
+  "full_stage_name": "VIGIL MERCER",
+  "entity_type": "observer_state",
+  "status": "active_transmission",
+  "anonymity_mode": "public_anonymous",
+  "public_bio": "VIGIL MERCER is a procedural witness voice from the Atlantic corridor, documenting chronology drift, institutional pressure, degraded memory, and the persistence of signal through hostile systems. Released through Evident Signal.",
+  "story_focus": [
+    "procedural realism",
+    "civic entropy",
+    "memory versus record",
+    "signal degradation",
+    "institutional navigation",
+    "reconstruction of truth",
+    "environmental pressure",
+    "survival through documentation"
+  ],
+  "truthful_anonymous_statement": "This artist identity is public and intentionally anonymous. Legal authorship, rights administration, and release provenance are preserved through private records, catalog metadata, and archival documentation.",
+  "external_profiles": {
+    "spotify": {
+      "enabled": false,
+      "artist_id": "",
+      "profile_url": "",
+      "badge_size": "32x32"
+    },
+    "apple_music": {
+      "enabled": false,
+      "artist_id": "",
+      "profile_url": "",
+      "badge_size": "32x32"
+    },
+    "youtube": {
+      "enabled": false,
+      "channel_id": "",
+      "profile_url": "",
+      "badge_size": "32x32"
+    },
+    "bandcamp": {
+      "enabled": false,
+      "artist_url": "",
+      "profile_url": "",
+      "badge_size": "32x32"
+    },
+    "soundcloud": {
+      "enabled": false,
+      "artist_id": "",
+      "profile_url": "",
+      "badge_size": "32x32"
+    },
+    "twitter": {
+      "enabled": false,
+      "handle": "",
+      "profile_url": "",
+      "badge_size": "32x32"
+    }
+  },
+  "created_at": "2026-05-31"
+}

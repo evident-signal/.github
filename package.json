@@ -1,16 +1,26 @@
 {
-  "name": "@evident-technologies/vigil-landry-price",
-  "version": "0.1.0",
+  "name": "cultural-systems-framework",
   "private": true,
-  "description": "Official public artist site for VIGIL LANDRY PRICE",
-  "type": "module",
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/site"
+  ],
   "scripts": {
-    "build": "eleventy",
-    "serve": "eleventy --serve",
-    "clean": "rm -rf _site",
-    "check:public": "node scripts/check-public-surface.mjs"
+    "dev": "npm --workspace apps/site run dev",
+    "build": "npm --workspace apps/site run build",
+    "preview": "npm --workspace apps/site run preview",
+    "validate": "python3 scripts/validate_catalog.py",
+    "release:ingest": "python3 scripts/release_ops.py ingest --manifest catalog/vigil/manifest.truth-cant-be-drowned.json --write-back",
+    "release:normalize": "python3 scripts/release_ops.py normalize-assets --manifest catalog/vigil/manifest.truth-cant-be-drowned.json",
+    "release:telemetry": "python3 scripts/release_ops.py telemetry --manifest catalog/vigil/manifest.truth-cant-be-drowned.json",
+    "release:preview": "python3 scripts/release_ops.py preview-card --manifest catalog/vigil/manifest.truth-cant-be-drowned.json",
+    "release:scale-check": "python3 scripts/release_ops.py scale-check",
+    "release:ci-gate": "python3 scripts/release_ops.py ci-gate",
+    "optimize": "npm run validate && npm run build",
+    "lighthouse:ci": "lhci autorun --config=./lighthouserc.json",
+    "release:gate": "npm run validate && npm run build && npm run lighthouse:ci"
   },
   "devDependencies": {
-    "@11ty/eleventy": "^3.1.2"
+    "@lhci/cli": "^0.13.0"
   }
 }

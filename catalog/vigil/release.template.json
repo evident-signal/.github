@@ -1,0 +1,38 @@
+{
+  "_description": "Template for adding new releases to VIGIL catalog. Fill in all required fields and remove comments. Tracks should be added in order.",
+  "release_id": "release.vigil.ALBUM-NAME.YEAR",
+  "title": "ALBUM TITLE",
+  "artist": "VIGIL",
+  "label": "EVIDENT SIGNAL",
+  "catalog_number": "LR-XXXXXX",
+  "upc": "000000000000",
+  "genre": "HipHopRap",
+  "subgenre": "EastCoastRap",
+  "language": "en",
+  "release_status": "pending",
+  "copyright": {
+    "composition_owner": "EVIDENT SIGNAL",
+    "composition_year": 2026,
+    "master_owner": "EVIDENT SIGNAL",
+    "master_year": 2026
+  },
+  "tracks": [
+    {
+      "track_number": 1,
+      "title": "TRACK TITLE",
+      "genre": "HipHopRap",
+      "subgenre": "EastCoastRap",
+      "primary_artist": "VIGIL",
+      "featured_artists": [],
+      "composition_type": "Original Composition",
+      "original_composers": ["EVIDENT SIGNAL"],
+      "producer": "EVIDENT SIGNAL",
+      "isrc": "",
+      "explicit_content": true,
+      "preview_start": "0:33",
+      "language_of_lyrics": "EN",
+      "lyricists": ["EVIDENT SIGNAL"]
+    }
+  ],
+  "created_at": "2026-05-31"
+}

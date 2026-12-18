@@ -1,0 +1,15 @@
+CULTURAL SYSTEMS FRAMEWORK
+
+Monorepo layout:
+- apps/site: public-facing VIGIL transmission site
+- catalog/vigil: governed artist and release metadata
+- schemas: JSON schemas for cultural records
+- framework: Python continuity and chronology modules
+- governance/doctrine: versioned principles and constraints
+- scripts: deterministic validation and maintenance utilities
+
+System posture:
+- deterministic where possible
+- human-directed authorship
+- continuity and provenance first
+- archival durability over novelty

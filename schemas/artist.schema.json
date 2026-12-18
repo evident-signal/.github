@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://evident-signal/schemas/artist.schema.json",
+  "title": "Artist Profile",
+  "type": "object",
+  "required": [
+    "id",
+    "primary_name",
+    "full_stage_name",
+    "entity_type",
+    "status",
+    "anonymity_mode",
+    "public_bio",
+    "story_focus",
+    "truthful_anonymous_statement",
+    "created_at"
+  ],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "primary_name": { "type": "string", "minLength": 1 },
+    "full_stage_name": { "type": "string", "minLength": 1 },
+    "entity_type": { "type": "string", "minLength": 1 },
+    "status": { "type": "string", "minLength": 1 },
+    "anonymity_mode": { "type": "string", "minLength": 1 },
+    "public_bio": { "type": "string", "minLength": 20 },
+    "story_focus": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 2 }
+    },
+    "truthful_anonymous_statement": { "type": "string", "minLength": 20 },
+    "external_profiles": {
+      "type": "object",
+      "properties": {
+        "spotify": { "$ref": "#/$defs/external_profile" },
+        "apple_music": { "$ref": "#/$defs/external_profile" },
+        "youtube": { "$ref": "#/$defs/external_profile" },
+        "bandcamp": { "$ref": "#/$defs/external_profile" },
+        "soundcloud": { "$ref": "#/$defs/external_profile" },
+        "twitter": { "$ref": "#/$defs/external_profile" }
+      },
+      "additionalProperties": false
+    },
+    "created_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+  },
+  "$defs": {
+    "external_profile": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "artist_id": { "type": "string" },
+        "channel_id": { "type": "string" },
+        "artist_url": { "type": "string" },
+        "handle": { "type": "string" },
+        "profile_url": { "type": "string", "format": "uri" },
+        "badge_size": { "type": "string", "pattern": "^\\d+x\\d+$" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

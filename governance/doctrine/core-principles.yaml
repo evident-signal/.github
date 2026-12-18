@@ -1,0 +1,18 @@
+version: 1
+framework: cultural-systems-framework
+principles:
+  - local-first
+  - git-native
+  - markdown-first
+  - provenance-aware
+  - chronology-aware
+  - reproducible
+  - schema-governed
+  - continuity-oriented
+  - archival-durability
+  - governance-over-automation
+anti_patterns:
+  - trend-chasing
+  - engagement-optimization
+  - disposable-content-pipelines
+  - hype-driven-architecture

@@ -1,0 +1,1032 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Backgrounds — restrained monochrome */
+  --bg-primary: #0a0e14;
+  --bg-secondary: #0f151f;
+  --bg-tertiary: #151c29;
+  
+  /* Text — WCAG AA compliant contrast */
+  --ink: #e8ecf1;
+  --ink-muted: #b0b8c5;
+  --ink-subtle: #6b7280;
+  
+  /* Dividers — subtle institutional lines */
+  --line: rgba(148, 163, 184, 0.18);
+  --line-strong: rgba(148, 163, 184, 0.35);
+  
+  /* Accents — minimal, muted blue */
+  --accent: #7c9fd6;
+  --accent-soft: rgba(124, 159, 214, 0.12);
+  
+  /* Stamp — archival gold, reduced saturation */
+  --stamp: #d4c9a8;
+  
+  /* Motion — reduced by 60% for institutional calm */
+  --duration-fast: 150ms;
+  --duration-base: 240ms;
+  --duration-slow: 400ms;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Reduced motion support — institutional accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .hero-media-video {
+    animation: none !important;
+  }
+}
+
+/* Offset in-page anchor targets so the sticky header doesn't cover them */
+#identity,
+#release,
+#doctrine,
+#tracks {
+  scroll-margin-top: 84px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 15% 0%, rgba(44, 69, 109, 0.18), transparent 48%),
+    radial-gradient(circle at 80% 18%, rgba(79, 97, 132, 0.10), transparent 40%),
+    linear-gradient(130deg, #0a0e14 0%, #0f151f 55%, #151c29 100%);
+  color: var(--ink);
+  font-family: "Space Grotesk", "Segoe UI", Tahoma, sans-serif;
+  min-height: 100vh;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -100%;
+  z-index: 100;
+  background: #111722;
+  color: #f4f7fb;
+  border: 1px solid var(--line-strong);
+  padding: 0.55rem 0.8rem;
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+}
+
+.skip-link:focus {
+  top: 0.7rem;
+}
+
+a {
+  color: inherit;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.site-shell {
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.site-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.018) 0, rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.012) 0, rgba(255, 255, 255, 0.012) 1px, transparent 1px);
+  background-size: 3px 3px, 3px 3px;
+  opacity: 0.44;
+  z-index: 1;
+}
+
+/* Environmental grain — reduced 70% for institutional restraint */
+.site-shell::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23g)' opacity='0.4'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+  opacity: 0.015;
+  mix-blend-mode: soft-light;
+}
+
+.layout {
+  width: min(1160px, calc(100% - 2.5rem));
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.signal-header {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  backdrop-filter: blur(10px);
+  background: rgba(6, 8, 13, 0.78);
+  border-bottom: 1px solid var(--line);
+}
+
+.signal-header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem 0;
+}
+
+/* Typography scale — mobile-first, institutional hierarchy */
+.topline {
+  color: var(--ink-subtle);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-family: "Chakra Petch", monospace;
+  font-size: var(--text-xs, 0.75rem);
+  margin-bottom: 0.5rem;
+  font-weight: 400;
+}
+
+.brand-mark {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  line-height: 1.1;
+  font-family: "Chakra Petch", monospace;
+  font-weight: 700;
+}
+
+.signal-nav {
+  display: flex;
+  gap: 1.5rem;
+  font-size: var(--text-xs, 0.75rem);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+
+.signal-nav a {
+  text-decoration: none;
+  border: 1px solid transparent;
+  padding: 0.5rem 0.75rem;
+  transition: border-color var(--duration-base) ease, color var(--duration-base) ease, background-color var(--duration-base) ease;
+}
+
+.signal-nav a:hover {
+  color: var(--ink);
+  border-color: var(--line-strong);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.signal-nav a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.hero-stage {
+  position: relative;
+  min-height: clamp(420px, 55vw, 580px);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.hero-stage-content {
+  min-height: clamp(420px, 55vw, 580px);
+  display: grid;
+  align-items: end;
+  padding: clamp(2rem, 5vw, 3.5rem) 0;
+}
+
+.hero-media {
+  /*
+    INSTITUTIONAL HERO MEDIA LAYER
+    - Section-scoped by .hero-stage, not global overlay
+    - Deterministic, auditable, and accessible
+    - Remove fixed positioning unless full-page overlay is institutionally required
+    - All sizing and stacking rules are explicit
+  */
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  overflow: hidden;
+  background: #050505;
+  contain: layout paint style;
+}
+
+/* Media layers: always fill .hero-media, never global viewport */
+.hero-media-poster,
+.hero-media-video,
+.hero-media-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.hero-media-poster {
+  object-fit: cover;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 700ms ease, visibility 700ms ease;
+  will-change: opacity;
+  transform: translateZ(0);
+}
+
+.hero-media-poster.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.hero-media-video {
+  /*
+    Video: fade in when ready, 20% opacity for institutional restraint
+    Accessibility: pointer-events none, image-rendering auto
+  */
+  opacity: 0;
+  transition: opacity 800ms ease;
+  will-change: opacity;
+  image-rendering: auto;
+  filter: none;
+  pointer-events: none;
+}
+
+.hero-media-video.is-ready {
+  opacity: 0.20;
+}
+
+.hero-media-overlay {
+  pointer-events: none;
+}
+
+.hero-media-overlay-grid {
+  opacity: 0.07;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.hero-media-overlay-vignette {
+  background:
+    radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.18) 100%);
+}
+
+.hero-media-overlay-drift {
+  opacity: 0.06;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0) 40%, rgba(0, 0, 0, 0.08) 100%);
+  animation: heroDrift 24s ease-in-out infinite alternate;
+}
+
+/* Transmission scan bar — removed in institutional redesign */
+/* .hero-media::after { ... } */
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2rem;
+  padding: clamp(2.5rem, 5vw, 4rem) 0;
+}
+
+.hero-card,
+.ledger-card,
+.identity-card,
+.doctrine-card,
+.track-card {
+  border: 1px solid var(--line);
+  background: linear-gradient(150deg, rgba(15, 21, 31, 0.92), rgba(10, 14, 20, 0.88));
+  position: relative;
+  transition: border-color var(--duration-base) ease, box-shadow var(--duration-base) cubic-bezier(0.4,0.2,0.2,1), transform var(--duration-base) cubic-bezier(0.4,0.2,0.2,1);
+  will-change: transform, box-shadow;
+}
+
+.track-card:hover,
+.track-card:focus-within {
+  border-color: rgba(124, 159, 214, 0.28);
+  transform: scale(1.02);
+  box-shadow: 0 4px 24px 0 rgba(80,120,255,0.08), 0 1px 6px 0 rgba(0,0,0,0.08);
+  z-index: 2;
+}
+
+.ledger-card:hover,
+.identity-card:hover,
+.doctrine-card:hover {
+  border-color: rgba(124, 159, 214, 0.20);
+}
+
+.hero-card {
+  padding: clamp(2rem, 4vw, 3rem);
+  backdrop-filter: blur(1px);
+  max-width: min(680px, 100%);
+}
+
+.stamp {
+  color: var(--stamp);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: var(--text-xs, 0.75rem);
+  font-family: "Chakra Petch", monospace;
+  font-weight: 400;
+  animation: stamp-pulse 28s ease-in-out infinite;
+}
+
+.hero-headline {
+  margin: 0;
+  font-family: "Chakra Petch", monospace;
+  font-size: clamp(2.5rem, 7vw, 4rem);
+  text-transform: uppercase;
+  line-height: 1.05;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.hero-subheadline {
+  margin: 1.5rem 0 0;
+  font-family: "Space Grotesk", "Segoe UI", Tahoma, sans-serif;
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  font-weight: 400;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
+.hero-copy {
+  margin: 1.75rem 0 0;
+  color: var(--ink);
+  max-width: 58ch;
+  line-height: 1.75;
+  font-size: var(--text-base, 1rem);
+}
+
+.subdued {
+  color: var(--ink-muted);
+}
+
+.manifesto-tags {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  min-width: 48px;
+  padding: 1rem 2.25rem;
+  background: rgba(18, 24, 32, 0.92);
+  color: #f3f6fb;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: var(--text-sm, 0.875rem);
+  font-weight: 600;
+  border: 1px solid rgba(124, 159, 214, 0.22);
+  transition: background-color var(--duration-base) ease, border-color var(--duration-base) ease;
+}
+
+.hero-cta:hover {
+  background: rgba(28, 36, 48, 0.96);
+  border-color: rgba(124, 159, 214, 0.35);
+}
+
+.hero-cta:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.hero-cta--primary {
+  background: rgba(18, 24, 32, 0.92);
+  color: #f3f6fb;
+  border-color: rgba(124, 159, 214, 0.22);
+}
+
+.ledger-card {
+  padding: clamp(1rem, 2.1vw, 1.7rem);
+}
+
+/* Evidence corner markers — L-bracket geometry on archival dossier panels */
+.ledger-card::before,
+.identity-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-top: 1px solid rgba(150, 184, 255, 0.38);
+  border-left: 1px solid rgba(150, 184, 255, 0.38);
+  pointer-events: none;
+}
+
+.panel-title {
+  margin: 0.5rem 0 0;
+  font-family: "Chakra Petch", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  font-weight: 700;
+}
+
+.ledger-grid {
+  margin: 1rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.ledger-grid dt {
+  font-size: 0.66rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.ledger-grid dd {
+  margin: 0.27rem 0 0;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+/* Tabular figures — metadata values align on decimal/digit boundaries */
+.ledger-grid dd,
+.track-meta dd,
+.track-topline {
+  font-variant-numeric: tabular-nums;
+}
+
+.section-band {
+  border-top: 1px solid var(--line);
+  position: relative;
+  margin-top: 1.5rem;
+  padding: 3rem 0;
+  content-visibility: auto;
+  contain-intrinsic-size: 700px;
+}
+
+/* Gradient fade on section separators — civic document cadence.
+   Overlays the solid border; layout is unchanged (border stays in box model). */
+.section-band::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(6, 9, 13, 0.9) 0%, transparent 16%, transparent 84%, rgba(6, 9, 13, 0.9) 100%);
+  pointer-events: none;
+}
+
+.identity-card {
+  margin-top: 1rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.identity-meta {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.identity-meta span {
+  border: 1px solid var(--line);
+  color: var(--accent);
+  font-size: 0.67rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 0.28rem 0.52rem;
+}
+
+.follow-row {
+  margin-top: 1.2rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  align-items: center;
+}
+
+.doctrine-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 1rem 0 0;
+}
+
+.doctrine-card {
+  padding: 1rem 1.05rem 1.3rem;
+}
+
+.doctrine-list {
+  margin: 0.95rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.doctrine-list li {
+  border-left: 2px solid var(--line);
+  padding-left: 0.58rem;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.76rem;
+}
+
+.track-grid {
+  margin-top: 0.85rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.track-card {
+  padding: 0.95rem;
+  overflow: hidden;
+  transition: border-color 240ms ease, box-shadow 220ms cubic-bezier(0.4,0.2,0.2,1), transform 220ms cubic-bezier(0.4,0.2,0.2,1);
+  will-change: transform, box-shadow;
+}
+
+.track-topline {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.4rem;
+  color: var(--ink-muted);
+  font-size: 0.66rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  font-family: "Chakra Petch", monospace;
+}
+
+.track-card h3 {
+  margin: 0.8rem 0 0;
+  font-size: 1.2rem;
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-family: "Chakra Petch", monospace;
+}
+
+.track-card p {
+  margin: 0.7rem 0 0;
+  color: var(--ink-muted);
+  line-height: 1.5;
+  font-size: 0.89rem;
+}
+
+.track-meta {
+  margin: 0.9rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--line);
+}
+
+.track-meta dt {
+  margin: 0;
+  font-size: 0.62rem;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+}
+
+.track-meta dd {
+  margin: 0.2rem 0 0;
+  font-size: 0.8rem;
+}
+
+.loading-panel {
+  margin-top: 0.8rem;
+  border: 1px solid var(--line);
+  padding: 0.9rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+}
+
+.noise-layer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0, rgba(255, 255, 255, 0.02) 1px, transparent 1px, transparent 4px),
+    linear-gradient(135deg, transparent 0%, rgba(150, 184, 255, 0.055) 80%, rgba(150, 184, 255, 0.12) 100%);
+  mix-blend-mode: screen;
+}
+
+.signal-footer {
+  border-top: 1px solid var(--line);
+  margin-top: 2rem;
+}
+
+.footer-inner {
+  min-height: 64px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.9rem;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  font-size: 0.64rem;
+}
+
+/* raise-in duration 720ms ≈ one atmospheric beat at ~83 BPM (60/83 ≈ 723ms).
+   Aligns with the hero video crossfade grammar (2s = ~2.75 beats).
+   All delays scaled proportionally from the previous 560ms baseline. */
+.hero-card,
+.ledger-card,
+.identity-card,
+.doctrine-card,
+.track-card {
+  animation: raise-in 720ms ease both;
+  contain: layout paint;
+}
+
+/* Hero card: 120ms delay lets the hero background begin its emergence
+   before text content appears — removes the "content before context" seam */
+.hero-card {
+  animation-delay: 120ms;
+}
+
+.ledger-card {
+  animation-delay: 100ms;
+}
+
+.doctrine-card:nth-child(2) {
+  animation-delay: 150ms;
+}
+
+.track-card:nth-child(2) {
+  animation-delay: 100ms;
+}
+
+.track-card:nth-child(3) {
+  animation-delay: 160ms;
+}
+
+.track-card:nth-child(4) {
+  animation-delay: 220ms;
+}
+
+@keyframes raise-in {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes signal-scan {
+  from {
+    transform: translateX(-25%);
+  }
+  to {
+    transform: translateX(25%);
+  }
+}
+
+/* Luminance drift on hero vignette — nearly subconscious atmospheric breathing */
+@keyframes ambient-breathe {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.88; }
+}
+
+@keyframes heroDrift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(0, -1.25%, 0);
+  }
+}
+
+/* Horizontal transmission artifact traversing the hero every 26s.
+   58vh approximates the clamped hero height across breakpoints. */
+@keyframes scan-bar {
+  0%, 100%  { transform: translateY(-2px); opacity: 0; }
+  5%        { opacity: 0.38; }
+  82%       { transform: translateY(58vh);  opacity: 0.13; }
+  88%       { transform: translateY(58vh);  opacity: 0; }
+}
+
+/* Stamp label micro-flicker — brief opacity drop every 28s.
+   Suggests degraded institutional signal without visual noise. */
+@keyframes stamp-pulse {
+  0%, 88%, 100% { opacity: 1; }
+  90%           { opacity: 0.52; }
+  91%           { opacity: 1; }
+  93%           { opacity: 0.76; }
+  94%           { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-card,
+  .ledger-card,
+  .identity-card,
+  .doctrine-card,
+  .track-card {
+    animation: none;
+    transition: none;
+  }
+
+  .hero-media-overlay-drift,
+  .hero-media::after,
+  .stamp {
+    animation: none;
+  }
+
+  .hero-media-poster,
+  .hero-media-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    transform: scale(1.015);
+    will-change: transform;
+    backface-visibility: hidden;
+    filter:
+      contrast(1.06)
+      saturate(0.92)
+      brightness(0.82);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 900ms ease;
+  }
+
+  .hero-media-video.is-ready {
+    opacity: 1;
+  }
+
+  @media (max-width: 768px) {
+    .hero {
+      min-height: 100dvh;
+    }
+    .hero-media-video {
+      transform: scale(1.08);
+      filter:
+        contrast(1.03)
+        saturate(0.88)
+        brightness(0.78);
+    }
+  }
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 0.2rem;
+  }
+
+  .hero-stage,
+  .hero-stage-content {
+    min-height: 420px;
+  }
+/* Removed stray closing curly brace here */
+
+/* ─── Hero CTA ──────────────────────────────────────────────────────────────
+   Governed operational streaming link. Hard border, restrained translateY.
+   Renders only when manifest provides a stream_url.
+   ─────────────────────────────────────────────────────────────────────────── */
+.hero-cta-row {
+  margin-top: 1.4rem;
+}
+
+.hero-cta {
+  display: inline-block;
+  border: 1px solid var(--line-strong);
+  padding: 0.52rem 1.1rem;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--ink);
+  text-decoration: none;
+  font-family: "Chakra Petch", monospace;
+  transition: border-color 200ms ease, transform 200ms ease, color 200ms ease;
+  will-change: transform;
+}
+
+.hero-cta:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.hero-cta:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ─── Release Lead-In ────────────────────────────────────────────────────────
+   Single restrained atmospheric statement above TransmissionCard.
+   Documented, not advertised.
+   ─────────────────────────────────────────────────────────────────────────── */
+.release-lead-in {
+  margin: 0 0 1.1rem;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  line-height: 1.65;
+  max-width: 56ch;
+  letter-spacing: 0.018em;
+}
+
+/* ─── Track Stream CTA ───────────────────────────────────────────────────────
+   Per-track streaming link. Bottom-border only — dossier language.
+   Renders only when track.stream_url is present in manifest.
+   ─────────────────────────────────────────────────────────────────────────── */
+.track-stream-cta {
+  display: inline-block;
+  margin-top: 0.85rem;
+  font-size: 0.64rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--ink-muted);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 2px;
+  font-family: "Chakra Petch", monospace;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.track-stream-cta:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.track-stream-cta:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ─── Institutional Contact Surface ─────────────────────────────────────────
+   Minimal press/booking/label surface. Responsive grid.
+   No email speculation — label attribution only until manifest has contacts.
+   ─────────────────────────────────────────────────────────────────────────── */
+.contact-grid {
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.contact-grid dt {
+  font-size: var(--text-xs, 0.75rem);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-subtle);
+  margin: 0 0 0.5rem 0;
+}
+
+.contact-grid dd {
+  margin: 0;
+  font-size: var(--text-sm, 0.875rem);
+  color: var(--ink-muted);
+  line-height: 1.6;
+}
+
+.signal-footer {
+  border-top: 1px solid var(--line);
+  padding: 2.5rem 0;
+  margin-top: 2rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: center;
+  text-align: center;
+}
+
+.footer-inner p {
+  margin: 0;
+  font-size: var(--text-sm, 0.875rem);
+  color: var(--ink-subtle);
+}
+
+.footer-tagline {
+  font-size: var(--text-xs, 0.75rem);
+  color: var(--ink-subtle);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+@media (max-width: 767px) {
+  .hero-media-overlay-grid {
+    opacity: 0.045;
+  }
+
+  .hero-media-overlay-drift {
+    opacity: 0.08;
+  }
+}
+
+@media (max-width: 640px) {
+  .layout {
+    width: min(1160px, calc(100% - 1.2rem));
+  }
+
+  .hero-stage {
+    min-height: clamp(380px, 60vw, 500px);
+  }
+
+  .hero-stage-content {
+    min-height: clamp(380px, 60vw, 500px);
+    padding: clamp(1.5rem, 4vw, 2.5rem) 0;
+  }
+
+  .hero-headline {
+    font-size: clamp(2rem, 6vw, 3rem);
+  }
+
+  .hero-subheadline {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+  }
+
+  .ledger-grid,
+  .track-grid,
+  .track-meta,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .doctrine-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-inner {
+    align-items: center;
+    flex-direction: column;
+    padding: 0;
+  }
+
+  /* Tighten tracking on narrow viewports — preserves archival cadence
+     without horizontal pressure on condensed layouts */
+  .stamp {
+    letter-spacing: 0.12em;
+  }
+
+  .topline {
+    letter-spacing: 0.12em;
+  }
+
+  .signal-nav {
+    letter-spacing: 0.10em;
+    gap: 1rem;
+  }
+
+  .track-topline {
+    letter-spacing: 0.08em;
+  }
+}
